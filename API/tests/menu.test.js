@@ -1,10 +1,10 @@
 // tests/menu.test.js
-// TestCafe functional tests for the Cafe Management System
+// TestCafe functional tests setup
 
 import { Selector } from 'testcafe';
 
 // ─────────────────────────────────────────────
-// TEST 1: API — GET /menu returns JSON with items
+// TEST 1: API : GET /menu returns JSON with items
 // ─────────────────────────────────────────────
 fixture('Cafe API – Menu Endpoint')
   .page('http://localhost:3000/menu');
