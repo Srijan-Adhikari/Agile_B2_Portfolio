@@ -171,7 +171,7 @@ router.post('/', (req, res) => {
  *   HTTP/1.1 200 OK
  *   { "success": true, "data": { "id": 1, "name": "Espresso", "price": 2.75, ... } }
  */
-router.put('/:id', (req, res) => {
+router.put('/:id', (req, res) => { //PUT endpoint
   try {
     // Check the item exists
     const existing = db.prepare('SELECT * FROM menu_items WHERE id = ?').get(req.params.id);

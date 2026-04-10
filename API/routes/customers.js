@@ -35,7 +35,7 @@ router.get('/', (req, res) => {
  *
  * @apiSuccess {Object} data The created customer
  */
-router.post('/', (req, res) => {
+router.post('/', (req, res) => { 
   try {
     const { name, phone } = req.body;
     const errors = [];
@@ -62,7 +62,7 @@ router.post('/', (req, res) => {
  *
  * @apiParam {Number} id Customer ID
  */
-router.delete('/:id', (req, res) => {
+router.delete('/:id', (req, res) => { //Delete
   try {
     const row = db.prepare('SELECT * FROM customers WHERE id = ?').get(req.params.id);
     if (!row) return res.status(404).json({ success: false, message: 'Customer not found' });
