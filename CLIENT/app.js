@@ -98,7 +98,7 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-// ─── ADD MENU ITEM ─────────────────────────────────────────
+// ─── ADD MENU ITEM 
 
 async function addMenuItem() {
   const name         = $('add-name').value.trim();
