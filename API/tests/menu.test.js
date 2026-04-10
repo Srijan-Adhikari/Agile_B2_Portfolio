@@ -1,5 +1,5 @@
 // tests/menu.test.js
-// TestCafe functional tests for the Cafe Management System
+// TestCafe functional tests setup
 
 import { Selector } from 'testcafe';
 
