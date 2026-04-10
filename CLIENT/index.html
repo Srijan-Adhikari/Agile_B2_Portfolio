@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Brew & Co — Cafe Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display for headings, DM Sans for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <span class="nav-logo">☕</span>
+      <span class="nav-title">Brew <em>&amp;</em> Co</span>
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" data-view="menu">Menu</button>
+      <button class="nav-btn" data-view="orders">Orders</button>
+      <button class="nav-btn" data-view="add">+ Add Item</button>
+    </div>
+  </nav>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main>
+
+    <!-- ═══ MENU VIEW ═══ -->
+    <section id="view-menu" class="view active">
+      <div class="page-header">
+        <h1>Our Menu</h1>
+        <p class="subtitle">Fresh, handcrafted items made with love</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-cat="all">All</button>
+        <button class="filter-btn" data-cat="coffee">☕ Coffee</button>
+        <button class="filter-btn" data-cat="tea">🍵 Tea</button>
+        <button class="filter-btn" data-cat="dessert">🍰 Desserts</button>
+        <button class="filter-btn" data-cat="food">🥗 Food</button>
+      </div>
+
+      <!-- Status message (loading / error) -->
+      <p id="menu-status" class="status-msg"></p>
+
+      <!-- Menu items grid -->
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <!-- ═══ ORDERS VIEW ═══ -->
+    <section id="view-orders" class="view">
+      <div class="page-header">
+        <h1>Orders</h1>
+        <p class="subtitle">Track all customer orders</p>
+      </div>
+
+      <!-- Quick order form -->
+      <div class="order-form-card">
+        <h2>Place New Order</h2>
+        <input id="order-customer" type="text" placeholder="Customer name" />
+        <div id="order-item-list">
+          <div class="order-item-row">
+            <select class="order-item-select"></select>
+            <input class="order-qty" type="number" min="1" value="1" placeholder="Qty"/>
+            <button class="remove-item-btn" onclick="removeOrderRow(this)">✕</button>
+          </div>
+        </div>
+        <button class="btn-secondary" onclick="addOrderRow()">+ Add Another Item</button>
+        <button class="btn-primary" onclick="placeOrder()">Place Order</button>
+        <p id="order-status" class="status-msg"></p>
+      </div>
+
+      <!-- Existing orders list -->
+      <h2 style="margin-top:2rem">Existing Orders</h2>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+
+    <!-- ═══ ADD ITEM VIEW ═══ -->
+    <section id="view-add" class="view">
+      <div class="page-header">
+        <h1>Add Menu Item</h1>
+        <p class="subtitle">Expand your offerings</p>
+      </div>
+
+      <div class="form-card">
+        <label>Item Name
+          <input id="add-name" type="text" placeholder="e.g. Iced Caramel Latte" />
+        </label>
+        <label>Category
+          <select id="add-category">
+            <option value="coffee">Coffee</option>
+            <option value="tea">Tea</option>
+            <option value="dessert">Dessert</option>
+            <option value="food">Food</option>
+          </select>
+        </label>
+        <label>Price ($)
+          <input id="add-price" type="number" step="0.01" min="0.01" placeholder="e.g. 4.50" />
+        </label>
+        <label class="checkbox-label">
+          <input id="add-availability" type="checkbox" checked />
+          Available now
+        </label>
+        <button class="btn-primary" onclick="addMenuItem()">Add to Menu</button>
+        <p id="add-status" class="status-msg"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── DELETE CONFIRMATION MODAL ── -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Delete item?</h3>
+      <p id="modal-msg">This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn-danger" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

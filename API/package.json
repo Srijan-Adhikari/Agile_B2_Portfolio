@@ -1,0 +1,21 @@
+{
+  "name": "cafe-management-api",
+  "version": "1.0.0",
+  "description": "REST API for Cafe Management System",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node models/seed.js",
+    "test": "testcafe chrome tests/"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3",
+    "testcafe": "^3.5.0"
+  }
+}

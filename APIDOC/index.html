@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cafe API — Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&family=DM+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --espresso: #2c1a0e;
+      --mocha:    #5c3d2e;
+      --caramel:  #c8860a;
+      --cream:    #faf6f0;
+      --foam:     #f0e6d6;
+      --sage:     #7a9e7e;
+      --rose:     #c2666e;
+      --blue:     #3b82f6;
+      --code-bg:  #1e1207;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--espresso); display: flex; }
+
+    /* sidebar */
+    nav {
+      width: 240px; min-height: 100vh; background: var(--espresso);
+      padding: 2rem 1rem; position: sticky; top: 0; align-self: flex-start;
+      font-size: 0.85rem;
+    }
+    nav h2 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 1.1rem; margin-bottom: 1.5rem; }
+    nav a { display: block; color: rgba(255,255,255,0.65); text-decoration: none; padding: 0.35rem 0.6rem; border-radius: 6px; margin-bottom: 0.2rem; transition: 0.2s; }
+    nav a:hover { background: rgba(255,255,255,0.1); color: #fff; }
+    nav .group-title { color: var(--caramel); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; margin: 1rem 0 0.4rem 0.6rem; }
+
+    main { flex: 1; padding: 2.5rem; max-width: 860px; }
+
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--espresso); }
+    h1 span { color: var(--caramel); }
+    .version { color: var(--mocha); font-size: 0.9rem; margin: 0.4rem 0 2rem; }
+
+    .endpoint {
+      background: #fff;
+      border: 1px solid rgba(92,61,46,0.1);
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+    .endpoint-header {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid rgba(92,61,46,0.08);
+      cursor: pointer;
+    }
+    .method {
+      font-family: 'DM Mono', monospace; font-size: 0.78rem; font-weight: 700;
+      padding: 0.25rem 0.65rem; border-radius: 5px; min-width: 60px; text-align: center;
+    }
+    .GET    { background: rgba(59,130,246,0.12); color: #1d4ed8; }
+    .POST   { background: rgba(122,158,126,0.15); color: #166534; }
+    .PUT    { background: rgba(200,134,10,0.12); color: #92400e; }
+    .DELETE { background: rgba(194,102,110,0.12); color: #991b1b; }
+    .path { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: var(--espresso); }
+    .desc { color: var(--mocha); font-size: 0.85rem; margin-left: auto; }
+
+    .endpoint-body { padding: 1.2rem 1.4rem; display: flex; flex-direction: column; gap: 1rem; }
+
+    .section-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--caramel); margin-bottom: 0.3rem; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th { text-align: left; padding: 0.4rem 0.7rem; background: var(--foam); color: var(--mocha); font-weight: 600; }
+    td { padding: 0.4rem 0.7rem; border-top: 1px solid var(--foam); }
+    td code { font-family: 'DM Mono', monospace; font-size: 0.8rem; background: var(--foam); padding: 0.1rem 0.3rem; border-radius: 3px; }
+
+    pre {
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      overflow-x: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #e8d5b7;
+    }
+    .key   { color: #a8d8a8; }
+    .str   { color: #f0d080; }
+    .num   { color: #80c8f0; }
+    .bool  { color: #f08080; }
+
+    .badge-200 { background: rgba(122,158,126,0.15); color: #166534; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'DM Mono', monospace; }
+    .badge-201 { background: rgba(59,130,246,0.12);  color: #1d4ed8; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'DM Mono', monospace; }
+    .badge-400 { background: rgba(200,134,10,0.12);  color: #92400e; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'DM Mono', monospace; }
+    .badge-404 { background: rgba(194,102,110,0.12); color: #991b1b; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'DM Mono', monospace; }
+    .badge-409 { background: rgba(194,102,110,0.12); color: #991b1b; font-size: 0.78rem; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: 'DM Mono', monospace; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>☕ Cafe API Docs</h2>
+  <div class="group-title">Menu</div>
+  <a href="#get-menu">GET /menu</a>
+  <a href="#get-menu-id">GET /menu/:id</a>
+  <a href="#post-menu">POST /menu</a>
+  <a href="#put-menu-id">PUT /menu/:id</a>
+  <a href="#delete-menu-id">DELETE /menu/:id</a>
+
+  <div class="group-title">Orders</div>
+  <a href="#get-orders">GET /orders</a>
+  <a href="#get-orders-id">GET /orders/:id</a>
+  <a href="#post-orders">POST /orders</a>
+  <a href="#put-orders-status">PUT /orders/:id/status</a>
+  <a href="#delete-orders-id">DELETE /orders/:id</a>
+
+  <div class="group-title">Customers</div>
+  <a href="#get-customers">GET /customers</a>
+  <a href="#post-customers">POST /customers</a>
+  <a href="#delete-customers-id">DELETE /customers/:id</a>
+</nav>
+
+<main>
+  <h1>Cafe <span>API</span> Documentation</h1>
+  <p class="version">Version 1.0.0 &nbsp;·&nbsp; Base URL: <code>http://localhost:3000</code></p>
+
+  <!-- ══════════════════════════════════════ MENU ══ -->
+
+  <div class="endpoint" id="get-menu">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/menu</span>
+      <span class="desc">Get all menu items</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Query Parameters</div>
+        <table>
+          <tr><th>Param</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          <tr><td><code>category</code></td><td>string</td><td>No</td><td>Filter: coffee | tea | dessert | food</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-200">200</span> Response</div>
+        <pre>{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="num">1</span>,
+      <span class="key">"name"</span>: <span class="str">"Espresso"</span>,
+      <span class="key">"category"</span>: <span class="str">"coffee"</span>,
+      <span class="key">"price"</span>: <span class="num">2.5</span>,
+      <span class="key">"availability"</span>: <span class="num">1</span>
+    },
+    ...
+  ]
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="get-menu-id">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/menu/:id</span>
+      <span class="desc">Get one menu item by ID</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">URL Parameters</div>
+        <table>
+          <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+          <tr><td><code>id</code></td><td>integer</td><td>Menu item ID</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-200">200</span> Response</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"data"</span>: { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"Espresso"</span>, ... } }</pre>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-404">404</span> Not Found</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">false</span>, <span class="key">"message"</span>: <span class="str">"Menu item not found"</span> }</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="post-menu">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/menu</span>
+      <span class="desc">Create a new menu item</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Request Body (JSON)</div>
+        <table>
+          <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Yes</td><td>Item name</td></tr>
+          <tr><td><code>category</code></td><td>string</td><td>Yes</td><td>coffee | tea | dessert | food</td></tr>
+          <tr><td><code>price</code></td><td>number</td><td>Yes</td><td>Must be &gt; 0</td></tr>
+          <tr><td><code>availability</code></td><td>integer</td><td>No</td><td>1 = available (default), 0 = unavailable</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-201">201</span> Created</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"data"</span>: { <span class="key">"id"</span>: <span class="num">21</span>, <span class="key">"name"</span>: <span class="str">"Iced Latte"</span>, <span class="key">"category"</span>: <span class="str">"coffee"</span>, <span class="key">"price"</span>: <span class="num">4.5</span>, <span class="key">"availability"</span>: <span class="num">1</span> } }</pre>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-400">400</span> Validation Error</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">false</span>, <span class="key">"message"</span>: <span class="str">"Validation failed"</span>, <span class="key">"errors"</span>: [<span class="str">"price is required..."</span>] }</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="put-menu-id">
+    <div class="endpoint-header">
+      <span class="method PUT">PUT</span>
+      <span class="path">/menu/:id</span>
+      <span class="desc">Update a menu item</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Request Body</div>
+        <p style="font-size:0.85rem;color:var(--mocha)">Same fields as POST /menu. All fields required.</p>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-200">200</span> Updated</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"data"</span>: { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"Espresso"</span>, <span class="key">"price"</span>: <span class="num">2.75</span>, ... } }</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="delete-menu-id">
+    <div class="endpoint-header">
+      <span class="method DELETE">DELETE</span>
+      <span class="path">/menu/:id</span>
+      <span class="desc">Delete a menu item</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label"><span class="badge-200">200</span> Deleted</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"message"</span>: <span class="str">"Menu item deleted"</span> }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ ORDERS ══ -->
+
+  <div class="endpoint" id="get-orders">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/orders</span>
+      <span class="desc">Get all orders (with items)</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Query Parameters</div>
+        <table>
+          <tr><th>Param</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          <tr><td><code>status</code></td><td>string</td><td>No</td><td>pending | completed</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-200">200</span> Response</div>
+        <pre>{
+  <span class="key">"success"</span>: <span class="bool">true</span>,
+  <span class="key">"data"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="num">1</span>,
+      <span class="key">"customer_name"</span>: <span class="str">"Alice Johnson"</span>,
+      <span class="key">"total_price"</span>: <span class="num">10.75</span>,
+      <span class="key">"status"</span>: <span class="str">"completed"</span>,
+      <span class="key">"created_at"</span>: <span class="str">"2024-01-15 09:30:00"</span>,
+      <span class="key">"items"</span>: [
+        { <span class="key">"menu_item_id"</span>: <span class="num">3</span>, <span class="key">"name"</span>: <span class="str">"Cappuccino"</span>, <span class="key">"quantity"</span>: <span class="num">1</span>, <span class="key">"price_each"</span>: <span class="num">3.75</span> }
+      ]
+    }
+  ]
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="get-orders-id">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/orders/:id</span>
+      <span class="desc">Get a single order</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label"><span class="badge-200">200</span> Response — same shape as one item from GET /orders</div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="post-orders">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/orders</span>
+      <span class="desc">Place a new order</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Request Body (JSON)</div>
+        <table>
+          <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+          <tr><td><code>customer_name</code></td><td>string</td><td>Yes</td><td>Customer's name</td></tr>
+          <tr><td><code>items</code></td><td>array</td><td>Yes</td><td>At least one item</td></tr>
+          <tr><td><code>items[].menu_item_id</code></td><td>integer</td><td>Yes</td><td>ID from /menu</td></tr>
+          <tr><td><code>items[].quantity</code></td><td>integer</td><td>No</td><td>Default 1</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label">Example Request</div>
+        <pre>{
+  <span class="key">"customer_name"</span>: <span class="str">"Jane Doe"</span>,
+  <span class="key">"items"</span>: [
+    { <span class="key">"menu_item_id"</span>: <span class="num">4</span>, <span class="key">"quantity"</span>: <span class="num">1</span> },
+    { <span class="key">"menu_item_id"</span>: <span class="num">12</span>, <span class="key">"quantity"</span>: <span class="num">2</span> }
+  ]
+}</pre>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-201">201</span> Created — returns the full order object with items</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="put-orders-status">
+    <div class="endpoint-header">
+      <span class="method PUT">PUT</span>
+      <span class="path">/orders/:id/status</span>
+      <span class="desc">Update order status</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Request Body</div>
+        <pre>{ <span class="key">"status"</span>: <span class="str">"completed"</span> }</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="delete-orders-id">
+    <div class="endpoint-header">
+      <span class="method DELETE">DELETE</span>
+      <span class="path">/orders/:id</span>
+      <span class="desc">Delete an order</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label"><span class="badge-200">200</span> Response</div>
+      <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"message"</span>: <span class="str">"Order deleted"</span> }</pre>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ CUSTOMERS ══ -->
+
+  <div class="endpoint" id="get-customers">
+    <div class="endpoint-header">
+      <span class="method GET">GET</span>
+      <span class="path">/customers</span>
+      <span class="desc">Get all customers</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label"><span class="badge-200">200</span> Response</div>
+      <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"data"</span>: [{ <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"Alice Johnson"</span>, <span class="key">"phone"</span>: <span class="str">"555-0101"</span> }, ...] }</pre>
+    </div>
+  </div>
+
+  <div class="endpoint" id="post-customers">
+    <div class="endpoint-header">
+      <span class="method POST">POST</span>
+      <span class="path">/customers</span>
+      <span class="desc">Add a customer</span>
+    </div>
+    <div class="endpoint-body">
+      <div>
+        <div class="section-label">Request Body</div>
+        <table>
+          <tr><th>Field</th><th>Type</th><th>Required</th></tr>
+          <tr><td><code>name</code></td><td>string</td><td>Yes</td></tr>
+          <tr><td><code>phone</code></td><td>string</td><td>Yes (unique)</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="section-label"><span class="badge-409">409</span> Duplicate Phone</div>
+        <pre>{ <span class="key">"success"</span>: <span class="bool">false</span>, <span class="key">"message"</span>: <span class="str">"A customer with this phone number already exists"</span> }</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="endpoint" id="delete-customers-id">
+    <div class="endpoint-header">
+      <span class="method DELETE">DELETE</span>
+      <span class="path">/customers/:id</span>
+      <span class="desc">Delete a customer</span>
+    </div>
+    <div class="endpoint-body">
+      <div class="section-label"><span class="badge-200">200</span> Response</div>
+      <pre>{ <span class="key">"success"</span>: <span class="bool">true</span>, <span class="key">"message"</span>: <span class="str">"Customer deleted"</span> }</pre>
+    </div>
+  </div>
+
+</main>
+</body>
+</html>
