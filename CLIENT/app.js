@@ -40,7 +40,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 
 // ─── MENU ─────────────────────────────────────────────────
 
-// Fetch all menu items from the API and render them
+// Fetch data from API using GET request
 async function loadMenu() {
   setStatus('menu-status', 'Loading menu…');
   $('menu-grid').innerHTML = '';
@@ -133,7 +133,7 @@ async function addMenuItem() {
   }
 }
 
-// ─── DELETE MENU ITEM ──────────────────────────────────────
+// ─── DELETE MENU ITEM 
 
 function openDeleteModal(id, name) {
   deleteTarget = id;
