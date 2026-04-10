@@ -4,7 +4,7 @@
 import { Selector } from 'testcafe';
 
 // ─────────────────────────────────────────────
-// TEST 1: API — GET /menu returns JSON with items
+// TEST 1: API : GET /menu returns JSON with items
 // ─────────────────────────────────────────────
 fixture('Cafe API – Menu Endpoint')
   .page('http://localhost:3000/menu');
