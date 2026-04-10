@@ -4,7 +4,7 @@
 
 const express = require('express');
 const cors    = require('cors');
-const path    = require('path'); // ✅ added
+const path    = require('path'); // 
 
 // Import route handlers
 const menuRoutes      = require('./routes/menu');
@@ -24,17 +24,17 @@ app.use(cors());
 // Parse incoming JSON request bodies
 app.use(express.json());
 
-// ✅ Serve frontend (CLIENT)
+//  Serve frontend (CLIENT)
 app.use(express.static(path.join(__dirname, '../CLIENT')));
 
-// ✅ Serve API documentation (APIDOC)
+//  Serve API documentation (APIDOC)
 app.use('/docs', express.static(path.join(__dirname, '../APIDOC')));
 
 // ─────────────────────────────────────────────
 // ROUTES
 // ─────────────────────────────────────────────
 
-// ✅ Load frontend homepage
+//  Load frontend homepage
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../CLIENT/index.html'));
 });

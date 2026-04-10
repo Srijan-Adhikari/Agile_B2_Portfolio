@@ -32,7 +32,7 @@ test('GET /menu returns a list of menu items', async t => {
 // TEST 2: UI — Menu page renders items from API
 // ─────────────────────────────────────────────
 fixture('Cafe CLIENT – Menu UI')
-  // ✅ Updated to use Express instead of Live Server
+  //  Updated to use Express instead of Live Server
   .page('http://localhost:3000/');
 
 test('Menu page displays menu items loaded from the API', async t => {
@@ -54,7 +54,7 @@ test('Menu page displays menu items loaded from the API', async t => {
 
 
 // ─────────────────────────────────────────────
-// TEST 3: API — POST /menu creates a new item
+// TEST 3: API — POST /menu creates a new item 
 // ─────────────────────────────────────────────
 fixture('Cafe API – Create Menu Item')
   .page('http://localhost:3000/');
